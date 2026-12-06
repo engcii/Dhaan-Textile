@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DFB85F" />
+      <stop offset="50%" stop-color="#C89B3C" />
+      <stop offset="100%" stop-color="#9E7422" />
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="24" fill="#0A1D4E" />
+  <rect x="6" y="6" width="108" height="108" rx="19" stroke="url(#goldGrad)" stroke-width="2.5" />
+  <!-- Stylized D + Loom Threads Monogram -->
+  <path
+    d="M32 32H58C74.5685 32 88 44.536 88 60C88 75.464 74.5685 88 58 88H32V32Z"
+    stroke="url(#goldGrad)"
+    stroke-width="5"
+    stroke-linejoin="round"
+  />
+  <path d="M46 32V88" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" />
+  <path d="M26 48H86" stroke="url(#goldGrad)" stroke-width="2" stroke-opacity="0.65" />
+  <path d="M26 60H88" stroke="url(#goldGrad)" stroke-width="2" stroke-opacity="0.9" />
+  <path d="M26 72H86" stroke="url(#goldGrad)" stroke-width="2" stroke-opacity="0.65" />
+</svg>
