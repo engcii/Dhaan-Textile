@@ -52,12 +52,12 @@ export function buildInquiryMessage(formData) {
     'New *Wholesale Buyer Inquiry* from your website:',
     '',
     `• *Buyer Name:* ${name.trim()}`,
-    `• *Business / Boutique:* ${businessName.trim() || 'Independent Buyer'}`,
+    `• *Business Name:* ${businessName.trim() || 'Independent Buyer'}`,
     `• *Phone / WhatsApp:* ${phone.trim()}`,
     // `• *Fabric Interest:* ${fabricInterest}`,
     // `• *Estimated Order Volume:* ${estimatedRolls || 'To be discussed'}`,
     '',
-    `*Message / Requirements:*`,
+    `*Faafaahinta:*`,
     message.trim() || 'Please send your latest wholesale catalog & bulk price sheet.',
   ];
 
