@@ -20,7 +20,7 @@ export default function FloatingWhatsApp() {
         <span className="relative inline-flex h-3 w-3 rounded-full bg-emerald-500" />
       </span>
       <MessageCircle className="h-5 w-5 text-gold-400 dark:text-navy-950" />
-      <span className="hidden sm:inline">Whatsapp</span>
+      <span className="sm:inline">Whatsapp</span>
     </a>
   );
 }
