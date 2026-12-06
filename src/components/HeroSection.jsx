@@ -8,7 +8,7 @@ export default function HeroSection() {
   const [heroImgError, setHeroImgError] = useState(false);
 
   const chatWhatsAppUrl = buildWhatsAppUrl(
-    `Hello ${BRAND_CONFIG.name}, waxaan rabaa dharka jumlada ah ee faafaahin isii.`
+    `ASC ${BRAND_CONFIG.name}, waxaan rabaa dharka kariska ah /Rinjiga ee faafaahin isii ma isiin kartaa.`
   );
 
   return (
@@ -36,9 +36,9 @@ export default function HeroSection() {
             </div>
 
             <h1 className="mt-5 font-display text-4xl font-bold leading-[1.08] tracking-tight text-navy-900 dark:text-white sm:text-5xl lg:text-6xl">
-               Noogu Imoow Dhar Karis Quruxbadan Oo Tayo Leh Sidoo Kalena{' '}
+              Noogu Imoow Dhar Karis Quruxbadan Oo Tayo Leh Sidoo Kalena{' '}
               <span className="relative inline-block text-gold-600 dark:text-gold-400">
-                 JUMLO Ah
+                JUMLO Ah
                 <span
                   aria-hidden="true"
                   className="absolute -bottom-1 left-0 h-1 w-full rounded-full bg-gold-500/40"
