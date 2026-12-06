@@ -41,13 +41,13 @@ export default function ContactSection() {
           <div className="flex flex-col justify-between lg:col-span-5">
             <div>
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-gold-600 dark:text-gold-400">
-                Wholesale Desk &amp; Showroom
+                {/* Wholesale Desk &amp; Showroom */}
               </span>
               <h2 className="mt-2 font-display text-3xl font-bold text-navy-900 dark:text-white sm:text-4xl">
-                Dalbo Qiimaha Hadda 
+                Dalbo Hadda
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
-               Ma u baahan tahay nashqado gaar ah, Rinji tayadiisu aad u sarayso si toos ah whatsApp-ka ugu soo dir baahidaada ama soo booqo dukaanka.
+                Ma u baahan tahay nashqado gaar ah, Rinji tayadiisu aad u sarayso si toos ah whatsApp-ka ugu soo dir baahidaada ama soo booqo dukaanka.
               </p>
 
               <div className="mt-8 space-y-5">
@@ -57,7 +57,7 @@ export default function ContactSection() {
                   </div>
                   <div>
                     <h3 className="text-sm font-bold text-navy-900 dark:text-white">
-                      Showroom &amp; Dispatch Hub
+                      Location
                     </h3>
                     <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-300">
                       {BRAND_CONFIG.location.showroom}
@@ -95,7 +95,7 @@ export default function ContactSection() {
                   </div>
                   <div>
                     <h3 className="text-sm font-bold text-navy-900 dark:text-white">
-                      Direct Channels
+                      Contacts
                     </h3>
                     <p className="mt-1 flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
                       <MessageCircle className="h-4 w-4 text-gold-500" />
