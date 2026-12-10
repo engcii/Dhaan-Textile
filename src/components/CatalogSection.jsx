@@ -9,7 +9,7 @@ export default function CatalogSection({ priceVisible, setPriceVisible, onQuickV
   const urlCategory = searchParams.get('category');
 
   const initialCategory =
-    urlCategory && FABRIC_CATEGORIES.includes(urlCategory) ? urlCategory : 'All Fabrics';
+    urlCategory && FABRIC_CATEGORIES.includes(urlCategory) ? urlCategory : 'Dhammaan badeecadda';
 
   const [activeCategory, setActiveCategory] = useState(initialCategory);
   const [searchQuery, setSearchQuery] = useState('');
@@ -18,13 +18,13 @@ export default function CatalogSection({ priceVisible, setPriceVisible, onQuickV
     if (urlCategory && FABRIC_CATEGORIES.includes(urlCategory)) {
       setActiveCategory(urlCategory);
     } else if (!urlCategory) {
-      setActiveCategory('All Fabrics');
+      setActiveCategory('Dhammaan badeecadda');
     }
   }, [urlCategory]);
 
   const handleCategorySelect = (category) => {
     setActiveCategory(category);
-    if (category === 'All Fabrics') {
+    if (category === 'Dhammaan badeecadda') {
       searchParams.delete('category');
       setSearchParams(searchParams, { replace: true });
     } else {
@@ -37,7 +37,7 @@ export default function CatalogSection({ priceVisible, setPriceVisible, onQuickV
 
     return PRODUCTS.filter((product) => {
       const matchesCategory =
-        activeCategory === 'All Fabrics' || product.category === activeCategory;
+        activeCategory === 'Dhammaan badeecadda' || product.category === activeCategory;
 
       if (!matchesCategory) return false;
       if (!query) return true;
@@ -58,7 +58,7 @@ export default function CatalogSection({ priceVisible, setPriceVisible, onQuickV
   }, [activeCategory, searchQuery]);
 
   const resetFilters = () => {
-    setActiveCategory('All Fabrics');
+    setActiveCategory('Dhammaan badeecadda');
     setSearchQuery('');
     searchParams.delete('category');
     setSearchParams(searchParams, { replace: true });
@@ -109,7 +109,7 @@ export default function CatalogSection({ priceVisible, setPriceVisible, onQuickV
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search fabrics by name, SKU code (e.g. DT-101), or material (Silk, Diric, Nida, Lace)..."
+              placeholder="Ku raadi badeecadda magac, (e.g. Rinji, Sad karis, go' karis ...)"
               aria-label="Search wholesale fabrics"
               className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-sm text-navy-900 placeholder:text-slate-400 focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/20 dark:border-slate-700 dark:bg-navy-950 dark:text-white dark:placeholder:text-slate-500"
             />
@@ -130,11 +130,10 @@ export default function CatalogSection({ priceVisible, setPriceVisible, onQuickV
                   aria-selected={active}
                   type="button"
                   onClick={() => handleCategorySelect(category)}
-                  className={`rounded-xl px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
-                    active
-                      ? 'bg-navy-900 text-gold-400 shadow-sm dark:bg-gold-500 dark:text-navy-950'
-                      : 'border border-slate-200 bg-white text-slate-700 hover:border-gold-500/60 hover:text-navy-900 dark:border-slate-700 dark:bg-navy-950 dark:text-slate-300 dark:hover:border-gold-400 dark:hover:text-white'
-                  }`}
+                  className={`rounded-xl px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${active
+                    ? 'bg-navy-900 text-gold-400 shadow-sm dark:bg-gold-500 dark:text-navy-950'
+                    : 'border border-slate-200 bg-white text-slate-700 hover:border-gold-500/60 hover:text-navy-900 dark:border-slate-700 dark:bg-navy-950 dark:text-slate-300 dark:hover:border-gold-400 dark:hover:text-white'
+                    }`}
                 >
                   {category}
                 </button>

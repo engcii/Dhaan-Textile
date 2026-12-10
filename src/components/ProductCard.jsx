@@ -58,7 +58,7 @@ export default function ProductCard({ product, priceVisible, onQuickView }) {
           className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-xl bg-white/95 px-3 py-2 text-xs font-semibold text-navy-900 shadow-md backdrop-blur-sm transition-all hover:bg-gold-500 hover:text-navy-950 focus:outline-none focus:ring-2 focus:ring-gold-500 dark:bg-navy-950/90 dark:text-white dark:hover:bg-gold-500 dark:hover:text-navy-950"
         >
           <Eye className="h-3.5 w-3.5" />
-          <span>Quick View</span>
+          <span></span>
         </button>
       </div>
 
@@ -114,11 +114,10 @@ export default function ProductCard({ product, priceVisible, onQuickView }) {
                     onClick={() => setSelectedColor(color)}
                     title={color.name}
                     aria-label={`Select color ${color.name}`}
-                    className={`h-6 w-6 rounded-full border transition-transform ${
-                      isSelected
+                    className={`h-6 w-6 rounded-full border transition-transform ${isSelected
                         ? 'scale-110 ring-2 ring-gold-500 ring-offset-2 dark:ring-offset-slate-900'
                         : 'border-slate-300 hover:scale-105 dark:border-slate-600'
-                    }`}
+                      }`}
                     style={{ backgroundColor: color.hex }}
                   />
                 );
