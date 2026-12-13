@@ -38,8 +38,8 @@ export default function Footer() {
             </Link>
 
             <p className="mt-4 text-sm leading-relaxed text-slate-300">
-              Premier B2B women&apos;s wholesale textile house delivering luxury silk, Diric
-              voile, Korean Nida abaya crepe, chiffon, cotton, and couture lace worldwide.
+              Xarun lagu kalsoon yahay oo iibisa Dharka Kariska ee tayada sare leh iyo sidoo kale
+              Rinjiga asalka ah ee dharka lagu kariyo — jumlo iyo tafaariiqba.
             </p>
           </div>
 
@@ -74,7 +74,7 @@ export default function Footer() {
               Fabric Categories
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
-              {FABRIC_CATEGORIES.filter((cat) => cat !== 'All Fabrics').map((cat) => (
+              {FABRIC_CATEGORIES.filter((cat) => cat !== 'Dhammaan badeecadda').map((cat) => (
                 <li key={cat}>
                   <Link
                     to={`/catalog?category=${encodeURIComponent(cat)}`}

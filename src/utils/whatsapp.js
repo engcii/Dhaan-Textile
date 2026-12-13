@@ -10,33 +10,44 @@ export function buildWhatsAppUrl(message) {
 }
 
 /**
- * Formats a structured wholesale fabric order inquiry for WhatsApp.
+ * Formats a structured product order inquiry for WhatsApp (supports both KARIS fabrics and RINJI dyes).
  */
 export function buildProductOrderMessage(product, options = {}) {
-  const { selectedColor, rolls = 1, priceVisible = true } = options;
+  const { selectedColor, quantity = 1, rolls, priceVisible = true } = options;
+  const qty = quantity || rolls || 1;
+  const unitLabel = product.unitLabel || (product.productType === 'rinji' ? 'Baakad / KG' : 'Xirmo / Duub');
 
   const lines = [
-    `Hello *${BRAND_CONFIG.name}* Wholesale Team,`,
+    `ASC *${BRAND_CONFIG.name}*,`,
     '',
-    'I would like to place a bulk inquiry / order for the following fabric:',
-    `• *Fabric Name:* ${product.name}`,
-    `• *Product Code:* ${product.code}`,
-    `• *Category:* ${product.category}`,
-    `• *MOQ:* ${product.moq}`,
-    `• *Requested Quantity:* ${rolls} Roll(s) (${rolls * product.yardsPerRoll} Yards approx.)`,
+    'Waxaan rabaa faahfaahin & dalab ku saabsan badeecaddan:',
+    `• *Magaca Badeecadda:* ${product.name}`,
+    `• *Code:* ${product.code}`,
+    `• *Qaybta:* ${product.category}`,
+    `• *Tirada La Rabo:* ${qty} (${unitLabel})`,
   ];
 
+  if (product.yardsPerRoll) {
+    lines.push(`• *Qiyaasta:* ${qty * product.yardsPerRoll} Yards`);
+  }
+
   if (selectedColor) {
-    lines.push(`• *Preferred Color:* ${selectedColor.name}`);
+    lines.push(`• *Midabka / Nashqadda La Doortay:* ${selectedColor.name}`);
   }
 
-  if (priceVisible) {
-    lines.push(`• *Listed Wholesale Rate:* $${product.pricePerYard.toFixed(2)}/yard ($${product.pricePerRoll.toFixed(2)}/roll)`);
-  } else {
-    lines.push('• *Pricing Request:* Please share your latest tiered wholesale quote.');
+  if (product.moq) {
+    lines.push(`• *MOQ:* ${product.moq}`);
   }
 
-  lines.push('', 'Please confirm stock availability, color card options, and shipping timeline. Thank you!');
+  if (priceVisible && typeof product.pricePerYard === 'number') {
+    const rollText =
+      typeof product.pricePerRoll === 'number'
+        ? ` ($${product.pricePerRoll.toFixed(2)}/roll)`
+        : '';
+    lines.push(`• *Qiimaha:* $${product.pricePerYard.toFixed(2)}/yard${rollText}`);
+  }
+
+  lines.push('', 'Fadlan ii xaqiiji helitaanka iyo qiimaha jumlada. Mahadsanid!');
 
   return lines.join('\n');
 }
@@ -48,18 +59,27 @@ export function buildInquiryMessage(formData) {
   const { name, businessName, phone, fabricInterest, estimatedRolls, message } = formData;
 
   const lines = [
-    `Hello *${BRAND_CONFIG.name}*,`,
-    'New *Wholesale Buyer Inquiry* from your website:',
+    `ASC *${BRAND_CONFIG.name}*,`,
+    'Waxaan soo diray *Dalab / Xiriir Cusub* oo ka yimid website-ka:',
     '',
-    `• *Buyer Name:* ${name.trim()}`,
-    `• *Business Name:* ${businessName.trim() || 'Independent Buyer'}`,
-    `• *Phone / WhatsApp:* ${phone.trim()}`,
-    // `• *Fabric Interest:* ${fabricInterest}`,
-    // `• *Estimated Order Volume:* ${estimatedRolls || 'To be discussed'}`,
+    `• *Magaca:* ${name.trim()}`,
+    `• *Magaca Ganacsiga:* ${businessName.trim() || 'Macmiil Gaar ah'}`,
+    `• *Telefoonka / WhatsApp:* ${phone.trim()}`,
+  ];
+
+  if (fabricInterest) {
+    lines.push(`• *Qaybta La Doortay:* ${fabricInterest}`);
+  }
+
+  if (estimatedRolls) {
+    lines.push(`• *Qiyaasta Dalabka:* ${estimatedRolls}`);
+  }
+
+  lines.push(
     '',
     `*Faafaahinta:*`,
-    message.trim() || 'Please send your latest wholesale catalog & bulk price sheet.',
-  ];
+    message.trim() || 'Fadlan ii soo dir qiimaha jumlada ee dharka kariska iyo rinjiga.'
+  );
 
   return lines.join('\n');
 }

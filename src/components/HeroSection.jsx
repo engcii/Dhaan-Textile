@@ -32,7 +32,7 @@ export default function HeroSection() {
           <div className="lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-gold-500/35 bg-white/90 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest text-navy-900 shadow-sm dark:bg-slate-900/90 dark:text-gold-400">
               <Sparkles className="h-3.5 w-3.5 text-gold-500" />
-              <span>B2B Clothes Textile Wholesaler</span>
+              <span>Dhar Karis &amp; Rinji Jumlo Ah</span>
             </div>
 
             <h1 className="mt-5 font-display text-4xl font-bold leading-[1.08] tracking-tight text-navy-900 dark:text-white sm:text-5xl lg:text-6xl">
@@ -48,7 +48,7 @@ export default function HeroSection() {
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
-              Ma raadinaysaa dhar karis qurux badan oo tayadeedu sarreyso, qiimaheeduna ku farxad geliyo? <strong className="font-semibold text-navy-900 dark:text-white"> DHAAN TEXTILE </strong>waxay kuu haysaa nashqadiihii ugu dambeeyay ee dharka kariska ah!
+              Ma raadinaysaa dhar karis qurux badan oo tayadeedu sarreyso ama rinji tayo leh oo dharka lagu kariyo? <strong className="font-semibold text-navy-900 dark:text-white"> DHAAN TEXTILE </strong>waxay kuu haysaa nashqadiihii ugu dambeeyay ee dharka kariska ah iyo rinjiga lagu kariyo!
             </p>
 
             {/* Dual CTAs */}
@@ -57,7 +57,7 @@ export default function HeroSection() {
                 to="/catalog"
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-navy-900 px-7 py-3.5 text-sm font-semibold text-white shadow-card transition-all hover:-translate-y-0.5 hover:bg-navy-800 hover:shadow-gold focus:outline-none focus:ring-2 focus:ring-gold-500 dark:bg-gold-500 dark:text-navy-950 dark:hover:bg-gold-400"
               >
-                <span>Eeg Nashqadaha Cusub</span>
+                <span>Eeg Nashqadaha &amp; Rinjiga</span>
                 <ArrowRight className="h-4 w-4 text-gold-400 dark:text-navy-950" />
               </Link>
 

@@ -8,9 +8,9 @@ export default function CatalogPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Noocyada Dharka Jumlada ah"
-        title="Liiska Dharka Kariska Ah"
-        description="Daawo dhammaan noocyada kala duwan ee Mulberry Silk (Xariirta), Diric Silk Voile, Korean Nida Abaya Crepe, Georgette Chiffon (Shifoon), Combed Cotton (Suuf tayo sare leh), iyo Couture Lace. Eeg cufnaanta iyo cabbirka marada (GSM specs), kadibna si toos ah WhatsApp-ka uga dalbo duubabka jumlada ah."
+        eyebrow="Noocyada Dharka & Rinjiga Jumlada ah"
+        title="Liiska Dharka Kariska & Rinjiga"
+        description="Daawo dhammaan noocyada Dharka Kariska (Sad Karis, Shaal & Garbasar, Go' Karis) iyo Rinjiga dharka lagu kariyo (Powder Dyes & Sodium Hydrosulfite). Dooro sawirka ama nooca aad rabto, kadibna si toos ah uga dalbo WhatsApp-ka."
         currentPage="Products"
       />
       <CatalogSection

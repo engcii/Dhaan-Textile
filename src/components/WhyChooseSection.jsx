@@ -1,4 +1,4 @@
-import { Award, Factory, Headphones, Truck } from 'lucide-react';
+import { Award, Droplets, Factory, Headphones, Truck } from 'lucide-react';
 
 const VALUE_PILLARS = [
   {
@@ -14,6 +14,13 @@ const VALUE_PILLARS = [
     description:
       'Duub kasta oo maro ah waxaa si taxaddar leh looga hubiyaa culeyskiisa (GSM), inuusan midabku ka guurin marka la dhaqo, iyo inaysan dunta ama tolmadu cillad lahayn ka hor inta aan laguu soo dirin.',
     highlight: '100% Duub Kasta Waa La Tijaabiyay',
+  },
+  {
+    icon: Droplets,
+    title: 'Rinjiga Kariska ee Asalka ah',
+    description:
+      'Waxaan sidoo kale iibinnaa rinjiga dharka lagu kariyo iyo Sodium Hydrosulfite tayo sare leh (baakado iyo fuustooyin) oo bixiya midab dhalaalaya oo aan ka guurin.',
+    highlight: '100% Rinji Aan Guurin',
   },
   // {
   //   icon: Truck,

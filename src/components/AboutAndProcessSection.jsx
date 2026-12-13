@@ -45,12 +45,12 @@ export default function AboutAndProcessSection() {
             </span>
             <h2 className="mt-2 font-display text-3xl font-bold text-navy-900 dark:text-white sm:text-4xl">
               {/* A Trusted Name in Women&apos;s Wholesale Textiles */}
-              Shirkad Lagu Kalsoon Yahay oo Dharka kariska Jumladda ahIibisa
+              Shirkad Lagu Kalsoon Yahay oo Dharka Kariska &amp; Rinjiga Jumladda ah Iibisa
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-              Iyadoo leh ujeeddo cad oo ah inay dukaamada, harqaanleyda, iyo ganacsatada gobolka u keento dhar karis oo heer caalami ah,{' '}
+              Iyadoo leh ujeeddo cad oo ah inay dukaamada, harqaanleyda, iyo ganacsatada gobolka u keento dhar karis oo heer caalami ah iyo rinjigiisaba,{' '}
               <strong className="font-semibold text-navy-900 dark:text-white">DHAAN TEXTILE</strong>{' '}
-              waxay diyaarisay kayd ballaaran oo ka kooban Mulberry Silk tayo sare leh, Diric voiles midabbo qurux badan leh oo Bariga Afrika loogu talagalay, Swiss Cotton neefsada, iyo Korean Nida Abaya Crepe oo asal ah.
+              waxay diyaarisay kayd ballaaran oo ka kooban Sad Karis, Shaal &amp; Garbasar, Go&apos;yaal Suuf ah, iyo sidoo kale Rinjiga asalka ah &amp; Sodium Hydrosulfite ee dharka lagu kariyo.
 
             </p>
             {/* <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
