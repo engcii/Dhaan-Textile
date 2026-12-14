@@ -119,7 +119,7 @@ export default function CatalogSection({ priceVisible, setPriceVisible, onQuickV
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Ku raadi badeecadda magac, (e.g. Rinji, Sad karis, Go' karis, Shaal ...)"
+              placeholder="Ku raadi badeecadda magac, (e.g. Rinji, Dun, Sad karis, Go' karis ...)"
               aria-label="Search wholesale products"
               className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-sm text-navy-900 placeholder:text-slate-400 focus:border-gold-500 focus:outline-none focus:ring-2 focus:ring-gold-500/20 dark:border-slate-700 dark:bg-navy-950 dark:text-white dark:placeholder:text-slate-500"
             />

@@ -14,7 +14,7 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-slate-50 bg-weave-pattern pb-16 pt-10 dark:bg-navy-950 sm:pb-24 sm:pt-14 lg:pt-16"
+      className="relative overflow-hidden bg-slate-50 bg-weave-pattern pb-12 pt-6 dark:bg-navy-950 sm:pb-24 sm:pt-14 lg:pt-16"
     >
       {/* Subtle Ambient Gold/Navy Glows */}
       <div
@@ -27,9 +27,9 @@ export default function HeroSection() {
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Editorial Copy */}
-          <div className="lg:col-span-6">
+          <div className="order-2 lg:order-1 lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-gold-500/35 bg-white/90 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest text-navy-900 shadow-sm dark:bg-slate-900/90 dark:text-gold-400">
               <Sparkles className="h-3.5 w-3.5 text-gold-500" />
               <span>Dhar Karis &amp; Rinji Jumlo Ah</span>
@@ -89,8 +89,8 @@ export default function HeroSection() {
             </div> */}
           </div>
 
-          {/* Right Showroom Visual Card */}
-          <div className="lg:col-span-6">
+          {/* Right Showroom Visual Card (Shown first on mobile for instant visibility) */}
+          <div className="order-1 lg:order-2 lg:col-span-6">
             <div className="relative mx-auto max-w-xl lg:max-w-none">
               {/* Gold Corner Accent Frame */}
               <div
@@ -99,11 +99,14 @@ export default function HeroSection() {
               />
 
               <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-navy-900 shadow-2xl dark:border-slate-800">
-                <div className="aspect-[4/3] w-full overflow-hidden">
+                <div className="aspect-[16/10] w-full overflow-hidden sm:aspect-[4/3]">
                   {!heroImgError ? (
                     <img
                       src="/images/hero.jpeg"
-                      alt="DHAAN TEXTILE wholesale showroom featuring stacked silk, diric, chiffon, and abaya crepe fabric rolls"
+                      alt="DHAAN TEXTILE dhar karis, rinjiga kariska, iyo dunta xarunta Muqdisho"
+                      loading="eager"
+                      decoding="async"
+                      fetchPriority="high"
                       className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-105"
                       onError={() => setHeroImgError(true)}
                     />

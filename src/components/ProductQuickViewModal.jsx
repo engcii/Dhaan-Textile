@@ -15,20 +15,16 @@ import { buildProductOrderMessage, buildWhatsAppUrl } from '../utils/whatsapp';
 
 export default function ProductQuickViewModal({
   product,
-  initialColor,
   priceVisible,
   onClose,
 }) {
-  const variants = product?.colors || [];
-  const [selectedColor, setSelectedColor] = useState(initialColor || variants[0] || null);
   const [quantity, setQuantity] = useState(1);
   const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
-    setSelectedColor(initialColor || product?.colors?.[0] || null);
     setQuantity(1);
     setImgError(false);
-  }, [product, initialColor]);
+  }, [product]);
 
   useEffect(() => {
     if (!product) return undefined;
@@ -45,7 +41,6 @@ export default function ProductQuickViewModal({
 
   if (!product) return null;
 
-  const activeImage = selectedColor?.image || product.image;
   const hasBulkTiers = Array.isArray(product.bulkTiers) && product.bulkTiers.length > 0;
   const specs = product.specs || {};
   const isRinji = product.productType === 'rinji' || product.category === 'RINJI';
@@ -57,7 +52,7 @@ export default function ProductQuickViewModal({
     specs.packaging && { icon: Package, label: 'Cabbirka / Baakadda', value: specs.packaging },
     specs.fabricSupport && {
       icon: Droplets,
-      label: 'Dharka Ku Habboon',
+      label: 'Ku Habboon',
       value: specs.fabricSupport,
     },
     specs.composition && { icon: Layers, label: 'Tayada & Walaxda', value: specs.composition },
@@ -67,7 +62,6 @@ export default function ProductQuickViewModal({
 
   const whatsappUrl = buildWhatsAppUrl(
     buildProductOrderMessage(product, {
-      selectedColor,
       quantity,
       priceVisible,
     })
@@ -103,7 +97,7 @@ export default function ProductQuickViewModal({
           <div className="relative aspect-[4/3] w-full flex-1 md:aspect-auto">
             {!imgError ? (
               <img
-                src={activeImage}
+                src={product.image}
                 alt={product.name}
                 className="h-full w-full object-cover"
                 onError={() => setImgError(true)}
@@ -141,7 +135,7 @@ export default function ProductQuickViewModal({
           </div>
         </div>
 
-        {/* Right: Detailed Specs, Variants & WhatsApp Order */}
+        {/* Right: Detailed Specs & WhatsApp Order */}
         <div className="flex-1 overflow-y-auto p-6 sm:p-7">
           <span className="text-xs font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">
             {product.category}
@@ -152,9 +146,6 @@ export default function ProductQuickViewModal({
           >
             {product.name}
           </h2>
-          <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            {product.description || product.tagline}
-          </p>
 
           {/* Technical Specifications Grid */}
           {specItems.length > 0 && (
@@ -213,77 +204,31 @@ export default function ProductQuickViewModal({
             </div>
           )}
 
-          {/* Variant Photo Thumbnails & Quantity Picker */}
-          <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            {variants.length > 0 && (
-              <div className="flex-1">
-                <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                  Nooca / Sawirka:{' '}
-                  <span className="text-navy-900 dark:text-white">{selectedColor?.name}</span>
-                </p>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {variants.map((color) => {
-                    const active = selectedColor?.name === color.name;
-                    return (
-                      <button
-                        key={color.name}
-                        type="button"
-                        onClick={() => {
-                          setSelectedColor(color);
-                          setImgError(false);
-                        }}
-                        title={color.name}
-                        aria-label={`Choose ${color.name}`}
-                        className={`relative h-12 w-12 overflow-hidden rounded-lg border transition-all ${
-                          active
-                            ? 'scale-105 border-gold-500 ring-2 ring-gold-500 ring-offset-2 dark:ring-offset-slate-900'
-                            : 'border-slate-300 opacity-85 hover:opacity-100 dark:border-slate-600'
-                        }`}
-                      >
-                        {color.image ? (
-                          <img
-                            src={color.image}
-                            alt={color.name}
-                            className="h-full w-full object-cover"
-                          />
-                        ) : (
-                          <span
-                            className="block h-full w-full"
-                            style={{ backgroundColor: color.hex || '#C89B3C' }}
-                          />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
-            <div>
-              <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                Tirada ({unitLabel})
-              </p>
-              <div className="mt-2 inline-flex items-center rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-navy-950">
-                <button
-                  type="button"
-                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  aria-label="Decrease quantity"
-                  className="p-2.5 text-slate-600 hover:text-navy-900 dark:text-slate-300 dark:hover:text-white"
-                >
-                  <Minus className="h-4 w-4" />
-                </button>
-                <span className="min-w-[3rem] text-center font-mono text-sm font-bold text-navy-900 dark:text-white">
-                  {quantity}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setQuantity((q) => q + 1)}
-                  aria-label="Increase quantity"
-                  className="p-2.5 text-slate-600 hover:text-navy-900 dark:text-slate-300 dark:hover:text-white"
-                >
-                  <Plus className="h-4 w-4" />
-                </button>
-              </div>
+          {/* Quantity Picker */}
+          <div className="mt-5">
+            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+              Tirada ({unitLabel})
+            </p>
+            <div className="mt-2 inline-flex items-center rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-navy-950">
+              <button
+                type="button"
+                onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                aria-label="Decrease quantity"
+                className="p-2.5 text-slate-600 hover:text-navy-900 dark:text-slate-300 dark:hover:text-white"
+              >
+                <Minus className="h-4 w-4" />
+              </button>
+              <span className="min-w-[3rem] text-center font-mono text-sm font-bold text-navy-900 dark:text-white">
+                {quantity}
+              </span>
+              <button
+                type="button"
+                onClick={() => setQuantity((q) => q + 1)}
+                aria-label="Increase quantity"
+                className="p-2.5 text-slate-600 hover:text-navy-900 dark:text-slate-300 dark:hover:text-white"
+              >
+                <Plus className="h-4 w-4" />
+              </button>
             </div>
           </div>
 
