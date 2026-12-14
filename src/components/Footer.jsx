@@ -54,7 +54,7 @@ export default function Footer() {
                 { label: 'Products', to: '/catalog' },
                 { label: 'About DHAAN TEXTILE', to: '/about' },
                 // { label: 'Bulk Inquiry Form', to: '/inquiry' },
-                { label: 'Showroom & Contact', to: '/contact' },
+                { label: 'Contact', to: '/contact' },
               ].map((link) => (
                 <li key={link.to}>
                   <Link
