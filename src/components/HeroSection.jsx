@@ -32,7 +32,7 @@ export default function HeroSection() {
           <div className="order-2 lg:order-1 lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-gold-500/35 bg-white/90 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest text-navy-900 shadow-sm dark:bg-slate-900/90 dark:text-gold-400">
               <Sparkles className="h-3.5 w-3.5 text-gold-500" />
-              <span>Dhar Karis &amp; Rinji Jumlo Ah</span>
+              <span>Dhar Karis &amp; Rinji</span>
             </div>
 
             <h1 className="mt-5 font-display text-4xl font-bold leading-[1.08] tracking-tight text-navy-900 dark:text-white sm:text-5xl lg:text-6xl">
@@ -43,9 +43,9 @@ export default function HeroSection() {
                   aria-hidden="true"
                   className="absolute -bottom-1 left-0 h-1 w-full rounded-full bg-gold-500/40"
                 />
-              </span>{' '} Tayo Leh Sidoo Kalena
+              </span>{' '} Tayo Leh oo Jumlo Iyo
               <span className="relative inline-block text-gold-600 dark:text-gold-400">
-                JUMLO Ah
+                Tafaariiqba ah
                 <span
                   aria-hidden="true"
                   className="absolute -bottom-1 left-0 h-1 w-full rounded-full bg-gold-500/40"
