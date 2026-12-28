@@ -1,0 +1,30 @@
+# Allow all search engines and AI search crawlers to index DHAAN TEXTILE
+User-agent: *
+Allow: /
+
+# OpenAI / ChatGPT Search
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Google & Gemini
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Perplexity & Anthropic
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+# Replace https://dhaantextile.com with your live domain after deployment
+Sitemap: https://dhaantextile.com/sitemap.xml
