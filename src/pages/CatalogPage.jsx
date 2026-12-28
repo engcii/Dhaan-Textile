@@ -8,9 +8,9 @@ export default function CatalogPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Noocyada Dharka, Rinjiga & Dunta"
-        title="Liiska Dharka Kariska, Rinjiga & Dunta"
-        description="Daawo dhammaan noocyada Dharka Kariska (Sad Karis, Shaal & Garbasar, Go' Karis), Rinjiga dharka lagu kariyo (Powder Dyes & Sodium Hydrosulfite), iyo Dunta 210D/24-Ply. Dooro sawirka ama nooca aad rabto, kadibna si toos ah uga dalbo WhatsApp-ka."
+        eyebrow="Noocyada Dharka, Rinjiga, Dunta & Liishaha"
+        title="Liiska Dharka Kariska, Rinjiga, Dunta & Liishaha"
+        description="Daawo dhammaan noocyada Dharka Kariska (Sad Karis, Shaal & Garbasar, Go' Karis), Rinjiga dharka lagu kariyo, Dunta & Sinyeeriga, iyo Liishaha cusub. Dooro nooca aad rabto, kadibna si toos ah uga dalbo WhatsApp-ka."
         currentPage="Products"
       />
       <CatalogSection

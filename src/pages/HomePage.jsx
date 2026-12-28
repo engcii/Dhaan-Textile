@@ -7,12 +7,12 @@ import { PRODUCTS } from '../data/products';
 
 export default function HomePage() {
   const { priceVisible, openQuickView } = useOutletContext();
-  const karisProducts = PRODUCTS.filter((item) => item.category === 'KARIS').slice(0, 3);
+  const karisProducts = PRODUCTS.filter((item) => item.category === 'KARIS' && !item.catalogOnly).slice(0, 3);
   const featuredRinjiIds = ['dr-206', 'dr-201', 'dr-202'];
   const rinjiProducts = featuredRinjiIds
     .map((id) => PRODUCTS.find((item) => item.id === id))
     .filter(Boolean);
-  const dunProducts = PRODUCTS.filter((item) => item.category === 'DUN').slice(0, 3);
+  const dunProducts = PRODUCTS.filter((item) => item.category === 'DUN' && !item.catalogOnly).slice(0, 3);
 
   return (
     <>
