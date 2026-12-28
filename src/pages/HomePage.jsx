@@ -99,7 +99,7 @@ export default function HomePage() {
       </section>
 
       {/* Featured Dun / Twine Thread */}
-      <section className="border-t border-slate-200/80 bg-white py-16 dark:border-slate-800/80 dark:bg-navy-950 sm:py-20">
+      {/* <section className="border-t border-slate-200/80 bg-white py-16 dark:border-slate-800/80 dark:bg-navy-950 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -136,7 +136,7 @@ export default function HomePage() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       <WhyChooseSection />
     </>
