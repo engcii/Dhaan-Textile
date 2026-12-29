@@ -458,7 +458,7 @@ export const PRODUCTS = [
   {
     id: 'dd-307',
     code: 'DD-307',
-    name: 'SINYEERI MIDABBO KALA DUWAN (DAHABI LEH 01)',
+    name: 'AARAD DHARKA',
     category: 'DUN',
     productType: 'dun',
     catalogOnly: true,
@@ -468,7 +468,7 @@ export const PRODUCTS = [
     unitLabel: 'Baakad / Xirmo',
     specs: {
       packaging: 'Xirmooyin Midabbo Kala Duwan ah',
-      composition: 'Sinyeeri Tayo Sare & Dun Dahabi ah',
+      composition: 'AARADKA DHARKA',
       fabricSupport: 'Qurxinta Dirica, Garbasarka & Dharka',
       origin: 'DHAAN TEXTILE Wholesale',
     },
@@ -477,7 +477,7 @@ export const PRODUCTS = [
   {
     id: 'dd-308',
     code: 'DD-308',
-    name: 'SINYEERI XIRMO MIDABBO IFTIIMAYA (02)',
+    name: 'AARAD DHARKA',
     category: 'DUN',
     productType: 'dun',
     catalogOnly: true,
@@ -495,7 +495,7 @@ export const PRODUCTS = [
   {
     id: 'dd-309',
     code: 'DD-309',
-    name: 'KARTOON SINYEERI AH (JUMLO BUUXDA)',
+    name: 'AARAD DHARKA',
     category: 'DUN',
     productType: 'dun',
     catalogOnly: true,
